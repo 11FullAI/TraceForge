@@ -1,31 +1,65 @@
-/vendor/
+# Dependencies
+vendor/
 node_modules/
-npm-debug.log
-yarn-error.log
 
-# Laravel 4 specific
-bootstrap/compiled.php
-app/storage/
-
-# Laravel 5 & Lumen specific
-public/storage
-public/hot
-
-# Laravel 5 & Lumen specific with changed public path
-public_html/storage
-public_html/hot
-
-storage/*.key
+# Environment
 .env
-Homestead.yaml
-Homestead.json
-/.vagrant
-.phpunit.result.cache
-/.phpunit.cache
-
-/public/build
-/storage/pail
 .env.backup
 .env.production
-.phpactor.json
+.env.local
+
+# Laravel
+/bootstrap/cache/*.php
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/pail
+/storage/*.key
+
+# Database
+database/database.sqlite
+database/*.sqlite
+
+# Build
+/public/build
+/public/hot
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.phpunit.result.cache
+.phpunit.cache
+/coverage/
+
+# Composer
 auth.json
+
+# Misc
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Keep these directories (gitkeep files ensure empty dirs are tracked)
+!/storage/framework/cache/.gitkeep
+!/storage/framework/sessions/.gitkeep
+!/storage/framework/views/.gitkeep
+!/storage/logs/.gitkeep
+!/bootstrap/cache/.gitkeep
+
+# Local Python environments and cache
+.venv/
+venv/
+docx-venv/
+__pycache__/
+*.py[cod]
