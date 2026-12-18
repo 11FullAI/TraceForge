@@ -54,6 +54,7 @@ TraceForge adalah aplikasi web ringan untuk membangun, menjalankan, dan menelusu
 | **Code Style** | Laravel Pint | ^1.27 |
 
 ### 2.2 Arsitektur: Modular Monolith
+
 ```
 app/
 ├── Models/User.php                           # Identity (Shared)
@@ -195,6 +196,7 @@ Contoh fitur: **Dataset Upload**
 
 #### Langkah 1: Migration (ACTUAL — sudah ada)
 File: `database/migrations/2026_12_17_085922_create_datasets_table.php`
+
 ```php
 // SUDAH ADA - Jangan buat migration baru untuk kolom yang sama
 Schema::create('datasets', function (Blueprint $table) {
@@ -213,10 +215,12 @@ Schema::create('datasets', function (Blueprint $table) {
     $table->index(['project_id', 'status']);
 });
 ```
+
 **Catatan:** Migration Dataset dan DatasetVersion **ACTUAL**. Jangan tambah kolom yang sudah ada.
 
 #### Langkah 2: Model (ACTUAL — sudah ada)
 File: `app/Modules/Dataset/Models/Dataset.php`
+
 ```php
 <?php
 namespace App\Modules\Dataset\Models;
@@ -268,6 +272,7 @@ class Dataset extends Model
 
 #### Langkah 3: Form Request (TO BE CREATED)
 File: `app/Http/Requests/StoreDatasetRequest.php`
+
 ```php
 <?php
 namespace App\Http\Requests;
@@ -311,6 +316,7 @@ class StoreDatasetRequest extends FormRequest
 
 #### Langkah 4: Policy (TO BE CREATED)
 File: `app/Policies/DatasetPolicy.php`
+
 ```php
 <?php
 namespace App\Policies;
@@ -359,6 +365,7 @@ class DatasetPolicy
 
 **Registrasi Policy (TO BE CREATED):**
 File: `app/Providers/AppServiceProvider.php`
+
 ```php
 public function boot(): void
 {
@@ -372,6 +379,7 @@ public function boot(): void
 
 #### Langkah 5: Action / Business Logic (TO BE CREATED)
 File: `app/Modules/Dataset/Actions/UploadDatasetAction.php`
+
 ```php
 <?php
 namespace App\Modules\Dataset\Actions;
@@ -451,6 +459,7 @@ class UploadDatasetAction
 
 #### Langkah 6: Controller (TO BE CREATED)
 File: `app/Http/Controllers/DatasetController.php`
+
 ```php
 <?php
 namespace App\Http\Controllers;
@@ -513,6 +522,7 @@ class DatasetController extends Controller
 
 #### Langkah 7: Routes (TO BE CREATED)
 File: `routes/api.php` — Tambahkan nested resource:
+
 ```php
 use App\Http\Controllers\DatasetController;
 use App\Http\Controllers\PipelineController;
@@ -529,6 +539,7 @@ Route::prefix('projects/{project}')->group(function () {
 
 #### Langkah 8: Feature Test (TO BE CREATED)
 File: `tests/Feature/DatasetUploadTest.php`
+
 ```php
 <?php
 namespace Tests\Feature;
@@ -598,6 +609,7 @@ class DatasetUploadTest extends TestCase
 ### 5.1 Blade Layout & Halaman
 
 **Layout Utama (ACTUAL):** `resources/views/layouts/app.blade.php`
+
 ```blade
 <!DOCTYPE html>
 <html lang="en">
@@ -616,7 +628,7 @@ class DatasetUploadTest extends TestCase
             <nav>
                 <a href="/" class="nav-item">Dashboard</a>
                 <a href="/pipelines" class="nav-item">Pipelines</a>
-                <a href="/datasets" class="nav-item">Datasets</a>
+                <a href="/datasets" class="nav-item">Datasets</a
                 <a href="/workspaces" class="nav-item">Workspaces</a>
             </nav>
         </aside>
@@ -634,6 +646,7 @@ class DatasetUploadTest extends TestCase
 ```
 
 **Halaman Baru (TO BE CREATED):** `resources/views/datasets/index.blade.php`
+
 ```blade
 @extends('layouts.app')
 
@@ -670,6 +683,7 @@ class DatasetUploadTest extends TestCase
 ### 5.2 Tailwind CSS v4 (ACTUAL)
 
 File: `resources/css/app.css`
+
 ```css
 @import 'tailwindcss';
 
@@ -697,6 +711,7 @@ File: `resources/css/app.css`
 ### 5.3 JavaScript ES Modules (TO BE CREATED)
 
 **Entry Point (ACTUAL - kosong):** `resources/js/app.js`
+
 ```js
 // resources/js/app.js
 import './modules/api.js';
@@ -705,6 +720,7 @@ import './modules/ui.js';
 ```
 
 **API Wrapper (TO BE CREATED):** `resources/js/modules/api.js`
+
 ```js
 // resources/js/modules/api.js
 const API_BASE = '/api';
@@ -759,6 +775,7 @@ export const api = {
 ```
 
 **Dataset Module (TO BE CREATED):** `resources/js/modules/datasets.js`
+
 ```js
 // resources/js/modules/datasets.js
 import { api } from './api.js';
@@ -822,6 +839,7 @@ document.addEventListener('DOMContentLoaded', () => loadDatasets());
 ```
 
 **UI Utilities (TO BE CREATED):** `resources/js/modules/ui.js`
+
 ```js
 // resources/js/modules/ui.js
 export function showToast(message, type = 'info') {
@@ -872,6 +890,7 @@ function createToastContainer() {
 ```
 
 ### 5.4 Menjalankan Development Server
+
 ```bash
 # Terminal 1: Backend
 php artisan serve
@@ -894,6 +913,7 @@ npm run build
 - HTTP Status: 200 (OK), 201 (Created), 403 (Forbidden), 404 (Not Found), 422 (Validation), 500 (Error).
 
 ### 6.2 Format Response
+
 ```json
 // Success collection
 { "message": "Success", "data": [...], "meta": { "current_page": 1, "last_page": 5, "total": 50 } }
@@ -909,6 +929,7 @@ npm run build
 ```
 
 ### 6.3 Frontend Integration Pattern
+
 ```js
 // Selalu handle loading, error, empty state
 async function fetchData() {
@@ -950,6 +971,7 @@ Browser (Blade)
 ### 7.2 Kode Tutorial (TUTORIAL — BELUM DIIMPLEMENTASIKAN)
 
 **Blade Form Upload** (`resources/views/datasets/create.blade.php`):
+
 ```blade
 @extends('layouts.app')
 @section('content')
@@ -1002,6 +1024,7 @@ document.getElementById('upload-form').addEventListener('submit', async (e) => {
 
 ### 8.2 Storage Configuration (ACTUAL)
 File: `config/filesystems.php`
+
 ```php
 'disks' => [
     'local' => [
@@ -1013,6 +1036,7 @@ File: `config/filesystems.php`
     's3' => [ ... ],
 ],
 ```
+
 **Gunakan:** `Storage::disk('local')` — **BUKAN** `Storage::disk('private')` (disk ini tidak ada).
 
 ### 8.3 Dataset Versioning
@@ -1061,6 +1085,7 @@ File: `config/filesystems.php`
 ## 10. Testing & Debugging
 
 ### 10.1 Perintah Testing
+
 ```bash
 # Semua test
 php artisan test
@@ -1079,6 +1104,7 @@ php artisan test --coverage
 - **Base**: `tests/TestCase.php` → `RefreshDatabase` + SQLite in-memory.
 
 ### 10.3 Contoh Test Coverage
+
 | Area | Test Case |
 |------|-----------|
 | Migration | Schema kolom benar, foreign key, index |
@@ -1100,46 +1126,621 @@ php artisan test --coverage
 
 ## 11. Git Workflow & Kolaborasi Tim
 
-### 11.1 Pembagian Peran
-| Area | Anggota | OS | Fokus |
-|------|---------|-----|-------|
-| Backend & Platform Engineering | Gani | Ubuntu | Modules, Models, Migration, Controller, API, Policy, Action, Test |
-| Frontend & Product Experience | Arkan | Windows | Blade Views, Tailwind CSS, JavaScript ESM, UI/UX, Vite |
+### 11.1 Arsitektur Repository & Fork
 
-### 11.2 Branch Strategy
+**Repositori Organisasi (Upstream):**
+- **11FullAI/TraceForge** — Repositori resmi organisasi
+- **Branch `main`** — Stable/release, protected, hanya maintainer yang bisa merge
+- **Branch `develop`** — Integration branch, target PR dari fork anggota
+- **Akses tim**: Read-only (base access), tidak bisa push langsung
+
+**Fork Pribadi Setiap Anggota (Origin):**
+- **Gani (Backend)**: `kiograham/TraceForge`
+  - Branch `backend` — Area kerja backend (mirip `develop` tapi untuk backend)
+  - Branch `develop` — Sinkronisasi periodik dari upstream/develop
+  - Feature branches: `feature/backend/<nama-fitur>`
+- **Arkan (Frontend)**: `<username-arkan>/TraceForge` (fork sendiri Arkan)
+  - Branch `frontend` — Area kerja frontend
+  - Branch `develop` — Sinkronisasi periodik dari upstream/develop
+  - Feature branches: `feature/frontend/<nama-fitur>`
+
+> **PENTING:** Arkan **HARUS** menggunakan fork **sendirinya**, bukan fork Gani. Setiap anggota memiliki fork sendiri yang terpisah.
+
+```text
+11FullAI/TraceForge (UPSTREAM)
+├── main (protected, release)
+└── develop (integration target)
+
+kiograham/TraceForge (GANI - ORIGIN)
+├── backend (area Gani)
+├── develop (sync dari upstream/develop)
+└── feature/backend/<fitur> (feature branches)
+
+<arkan-fork>/TraceForge (ARKAN - ORIGIN)
+├── frontend (area Arkan)
+├── develop (sync dari upstream/develop)
+└── feature/frontend/<fitur> (feature branches)
 ```
-main (protected)
-  └── develop (integration branch)
-        └── fitur/nama-fitur (feature branch per task)
+
+### 11.2 Konsep: Origin vs Upstream
+
+| Nama Remote | Menunjuk Ke | Fungsi |
+|-------------|-------------|--------|
+| **origin** | Fork pribadi (mis. `kiograham/TraceForge`) | Tempat push feature branch, buka PR |
+| **upstream** | Repo organisasi (`11FullAI/TraceForge`) | Sumber kebenaran, ambil update `develop` |
+
+> **`git push` mengirim ke `origin` (fork pribadi), BUKAN ke organisasi.** PR diperlukan untuk menggabungkan ke `upstream/develop`.
+
+### 11.3 Tutorial Fork via GitHub (Web UI)
+
+1. Buka https://github.com/11FullAI/TraceForge
+2. Klik tombol **Fork** (kanan atas)
+3. Pilih **Owner** → akun GitHub sendiri (Gani: `kiograham`, Arkan: akun Arkan)
+4. Repository name: `TraceForge` (biarkan default)
+5. Klik **Create fork**
+6. Fork siap: `https://github.com/<username>/TraceForge`
+
+### 11.4 Clone Fork di Lokal
+
+**Ubuntu (Gani - Bash):**
+
+```bash
+# Ganti <username> dengan username GitHub Gani (kiograham)
+git clone https://github.com/kiograham/TraceForge.git
+cd TraceForge
+
+# Konfigurasi remote upstream
+git remote add upstream https://github.com/11FullAI/TraceForge.git
+git remote -v
+# Harus muncul:
+# origin  https://github.com/kiograham/TraceForge.git (fetch)
+# origin  https://github.com/kiograham/TraceForge.git (push)
+# upstream  https://github.com/11FullAI/TraceForge.git (fetch)
+# upstream  https://github.com/11FullAI/TraceForge.git (push)
 ```
 
-### 11.3 Alur Kerja Konkret
-1. **Ambil Task**: Pilih issue dari backlog, assign ke diri sendiri.
-2. **Branch**: `git checkout develop && git pull && git checkout -b fitur/nama-fitur`
-3. **Backend (Gani)**:
-   - Buat migration → `php artisan migrate` (local)
-   - Buat Model, Form Request, Policy, Action, Controller
-   - Tulis Feature Test → `php artisan test`
-   - `php vendor/bin/pint --test`
-4. **Frontend (Arkan)**:
-   - Buat Blade view, CSS, JS module
-   - Test di browser: `npm run dev` + `php artisan serve`
-   - `npm run build` pastikan tidak error
-5. **Sinkronisasi**: Jika ada file shared (routes, config), komunikasi via PR comment / Discord.
-6. **Push & PR**: `git push origin fitur/nama-fitur` → buat PR ke `develop`.
-7. **Review**: Anggota lain review code, jalankan test lokal.
-8. **Merge**: Setelah approve + CI pass → squash merge ke `develop`.
-9. **Deploy/Release**: `develop` → `main` via PR release.
+**Windows (Arkan - PowerShell):**
 
-### 11.4 Penyelesaian Konflik
-- **File sama**: Komunikasi sebelum edit. Gunakan `git merge develop` ke branch fitur sebelum PR.
-- **Migration conflict**: Jangan edit migration yang sudah di-commit. Buat migration baru.
-- **Schema conflict**: Diskusikan perubahan DB sebelum implementasi.
+```powershell
+# Ganti <username-arkan> dengan username GitHub Arkan
+git clone https://github.com/<username-arkan>/TraceForge.git
+cd TraceForge
 
-### 11.5 Cross-OS Notes
-- Path file: Gunakan `/` (forward slash) di kode, Laravel handle OS difference.
-- `.env` lokal: Jangan commit. Copy dari `.env.example`.
-- Line ending: Git config `core.autocrlf=input` (Linux) / `true` (Windows).
+# Konfigurasi remote upstream
+git remote add upstream https://github.com/11FullAI/TraceForge.git
+git remote -v
+```
+
+> **Catatan:** Gunakan HTTPS (bukan SSH) jika belum setup SSH key. Jika sudah pakai SSH, ganti URL jadi `git@github.com:...`
+
+### 11.5 Sinkronisasi `develop` dari Upstream
+
+Lakukan **sebelum memulai pekerjaan baru** dan **sebelum membuat PR**:
+
+**Ubuntu / Windows (sama):**
+
+```bash
+# 1. Ambil update terbaru dari organisasi
+git fetch upstream
+
+# 2. Pindah ke branch develop lokal (fork)
+git checkout develop
+
+# 3. Merge upstream/develop ke develop lokal (fast-forward only)
+git merge --ff-only upstream/develop
+
+# 4. Push ke fork (origin) agar fork tetap sinkron
+git push origin develop
+```
+
+> Jika `git merge --ff-only` gagal, artinya branch lokal dan upstream sudah menyimpang. Periksa `git status`, `git log --oneline -5`, dan kondisi branch sebelum menentukan langkah selanjutnya. **Jangan gunakan `git reset --hard` atau `git push --force`** untuk memaksa sinkronisasi.
+
+Setelah `develop` sinkron, perbarui branch area masing-masing:
+
+**Gani (Backend):**
+```bash
+git checkout backend
+git merge develop
+git push origin backend
+```
+
+**Arkan (Frontend):**
+```powershell
+git checkout frontend
+git merge develop
+git push origin frontend
+```
+
+> Branch area (`backend` / `frontend`) harus sudah memiliki tracking ke `origin` (sudah pernah `git push -u origin backend` / `frontend`) agar `git push` tanpa argumen bekerja.
+
+### 11.6 Membuat Branch Fitur
+
+**Gani (Backend - Ubuntu):**
+```bash
+# Pastikan di branch area backend yang sudah sinkron
+git checkout backend
+git pull origin backend
+
+# Buat feature branch dari branch area backend
+git checkout -b feature/backend/tambah-dataset-upload
+# atau untuk task kecil:
+git checkout -b fix/backend/validasi-file-size
+```
+
+**Arkan (Frontend - Windows PowerShell):**
+```powershell
+# Pastikan di branch area frontend yang sudah sinkron
+git checkout frontend
+git pull origin frontend
+
+# Buat feature branch dari branch area frontend
+git checkout -b feature/frontend/halaman-dataset-index
+# atau:
+git checkout -b feat/frontend/tailwind-table-styling
+```
+
+> **Aturan nama branch:**
+> - Gani: `feature/backend/<kebab-case-nama>` atau `fix/backend/<...>`
+> - Arkan: `feature/frontend/<kebab-case-nama>` atau `feat/frontend/<...>`
+> - Gunakan bahasa Inggris, deskriptif, lowercase, pisah dengan `-`
+
+> **Penjelasan:**
+> - `backend` dan `frontend` adalah branch area jangka panjang.
+> - Feature branch dibuat dari branch area masing-masing.
+> - **Tidak bekerja langsung pada `develop`.**
+> - **Tidak membuat branch fitur dari `develop`** jika tugas merupakan pekerjaan dalam area backend/frontend.
+
+**Untuk Arkan yang baru membuat fork (setup awal branch area `frontend`):**
+```powershell
+# Setelah clone dan konfigurasi upstream, sinkronkan develop dulu (lihat 11.5)
+# Lalu buat branch area frontend dari develop lokal
+git checkout develop
+git checkout -b frontend
+# Push pertama kali branch area dengan tracking
+git push -u origin frontend
+```
+
+> Jangan mengubah atau menghapus branch yang sudah ada di repository Gani (`kiograham/TraceForge`).
+
+### 11.7 Workflow Coding Harian
+
+**Setiap hari mulai kerja:**
+
+```bash
+# 1. Fetch perubahan organisasi
+git fetch upstream
+
+# 2. Sinkronkan develop lokal
+git checkout develop
+git merge --ff-only upstream/develop
+git push origin develop
+
+# 3. Merge develop ke branch area
+git checkout backend          # Gani
+# atau
+git checkout frontend         # Arkan
+git merge develop
+git push origin backend       # Gani
+# atau
+git push origin frontend      # Arkan
+
+# 4. Pindah ke feature branch
+git checkout feature/backend/tambah-dataset-upload  # Gani
+# atau
+git checkout feature/frontend/halaman-dataset-index # Arkan
+
+# 5. Merge branch area ke feature branch (bukan rebase)
+git merge backend             # Gani
+# atau
+git merge frontend            # Arkan
+```
+
+> Langkah sinkronisasi ini dilakukan sebelum pekerjaan baru dan ketika ada perubahan integrasi yang perlu diambil. Menggunakan **merge** (bukan rebase) mempertahankan riwayat commit dan menghindari kebutuhan force push.
+
+### 11.8 Git Add, Commit, Push (Termasuk `push -u`)
+
+**Commit Convention:**
+```
+<type>(<scope>): <deskripsi singkat>
+
+<detail jika perlu>
+
+Refs: #<issue-number>
+```
+
+| Type | Kegunaan |
+|------|----------|
+| `feat` | Fitur baru |
+| `fix` | Perbaikan bug |
+| `refactor` | Refaktor tanpa perubahan perilaku |
+| `test` | Tambah/ubah test |
+| `docs` | Dokumentasi |
+| `chore` | Maintenance (config, deps, dll) |
+
+**Contoh Commit:**
+```bash
+# Gani - Backend
+git add app/Modules/Dataset/Actions/UploadDatasetAction.php
+git add app/Http/Requests/StoreDatasetRequest.php
+git add tests/Feature/DatasetUploadTest.php
+git commit -m "feat(backend): add dataset upload action and validation
+
+- UploadDatasetAction handles file storage + DB transaction
+- StoreDatasetRequest validates CSV/JSON max 50MB
+- Feature test covers happy path + unauthorized
+
+Refs: #12"
+
+# Arkan - Frontend
+git add resources/views/datasets/index.blade.php
+git add resources/js/modules/datasets.js
+git commit -m "feat(frontend): dataset index page with upload modal
+
+- Blade view with table + pagination
+- JS module for fetch/render datasets
+- Tailwind styling consistent with app.blade.php
+
+Refs: #12"
+```
+
+**Push Pertama Kali (Wajib `push -u`):**
+```bash
+# Branch BARU yang belum pernah di-push ke origin
+git push -u origin feature/backend/tambah-dataset-upload
+# atau
+git push -u origin feature/frontend/halaman-dataset-index
+```
+
+> `push -u` (atau `--set-upstream`) menetapkan upstream tracking agar `git push`/`git pull` berikutnya tidak perlu argumen.
+
+**Push Berikutnya (Sudah Tracking):**
+```bash
+git push
+# atau eksplisit:
+git push origin feature/backend/tambah-dataset-upload
+```
+
+**Staging Selektif (Direkomendasikan):**
+```bash
+# Jangan gunakan git add . untuk review PR
+git add path/to/file
+git diff --cached          # Periksa isi yang akan masuk commit
+git commit -m "fix(backend): address review comments - add file cleanup on rollback"
+git push
+```
+
+> `git diff --cached` digunakan untuk memeriksa isi yang akan masuk ke commit sebelum commit.
+
+### 11.9 Membuat Pull Request ke Organisasi
+
+1. Buka fork di GitHub: `https://github.com/kiograham/TraceForge` (Gani) atau fork Arkan
+2. Klik **Compare & pull request** (muncul otomatis setelah push) atau tab **Pull requests** → **New pull request**
+3. **Base repository**: `11FullAI/TraceForge` **← organisasi**
+4. **Base branch**: `develop` **← target integrasi**
+5. **Head repository**: fork pribadi (origin)
+6. **Compare branch**: feature branch (mis. `feature/backend/tambah-dataset-upload`)
+7. Isi PR Template:
+   ```markdown
+   ## Deskripsi
+   Implementasi upload dataset (backend + test)
+
+   ## Perubahan
+   - UploadDatasetAction: file storage + transaction
+   - StoreDatasetRequest: validasi CSV/JSON 50MB
+   - DatasetUploadTest: happy path + unauthorized
+
+   ## Testing
+   - [x] php artisan test PASS
+   - [x] php vendor/bin/pint --test PASS
+
+   ## Related Issue
+   Closes #12
+   ```
+8. Klik **Create pull request**
+9. Assign reviewer (Anggota lain)
+10. Label: `backend` / `frontend`, `ready-for-review`
+
+### 11.10 Review, Perbaikan PR, dan Merge
+
+**Reviewer (Anggota Lain):**
+- Clone PR branch lokal untuk test menggunakan remote organisasi (`upstream`):
+  ```bash
+  git fetch upstream pull/<pr-number>/head:pr-<pr-number>
+  git checkout pr-<pr-number>
+  ```
+  > Perintah tersebut mengambil PR melalui GitHub pull request ref pada repository tujuan (`upstream`). Reviewer **perlu memiliki remote `upstream` yang menunjuk ke `11FullAI/TraceForge`**.
+- Jalankan test: `php artisan test`, `npm run build`
+- Comment di file/line yang perlu perbaikan
+- Approve jika siap
+
+**Author (Pembuat PR) - Perbaikan:**
+```bash
+# Di feature branch yang sama
+git add path/to/file
+git diff --cached
+git commit -m "fix(backend): address review comments - add file cleanup on rollback"
+git push  # Sudah tracking, tidak perlu -u
+```
+
+> Push ke branch yang sama → PR otomatis update.
+
+**Merge (Setelah Approve + CI Pass):**
+- Reviewer/maintainer klik **Squash and merge** di PR GitHub
+- Target: `11FullAI/TraceForge:develop`
+- Delete branch di fork setelah merge (opsional tapi disarankan)
+
+### 11.11 Sinkronisasi Setelah `develop` Organisasi Berubah
+
+Setelah PR tim lain di-merge ke `upstream/develop`, gunakan **merge-based workflow** (bukan rebase):
+
+```bash
+# 1. Ambil update
+git fetch upstream
+
+# 2. Update develop lokal
+git checkout develop
+git merge --ff-only upstream/develop
+git push origin develop
+
+# 3. Update branch area
+git checkout backend
+git merge develop
+git push origin backend
+
+# 4. Update feature branch (jika masih belum di-merge)
+git checkout feature/backend/nama-fitur
+git merge backend
+```
+
+**Arkan (Frontend - ekuivalen):**
+```powershell
+# 1. Ambil update
+git fetch upstream
+
+# 2. Update develop lokal
+git checkout develop
+git merge --ff-only upstream/develop
+git push origin develop
+
+# 3. Update branch area
+git checkout frontend
+git merge develop
+git push origin frontend
+
+# 4. Update feature branch
+git checkout feature/frontend/nama-fitur
+git merge frontend
+```
+
+> Workflow ini menggunakan **merge** untuk mempertahankan riwayat commit dan **tidak membutuhkan** `git push --force` atau `--force-with-lease`. **Jangan mencampurkan `git rebase`** dengan prosedur merge-based ini.
+
+### 11.12 Penanganan Konflik
+
+**Kasus Umum:**
+1. Konflik saat `git merge upstream/develop` ke `develop` lokal
+2. Konflik saat `git merge develop` / `git merge backend` / `git merge frontend` ke feature branch
+3. Konflik file shared: `routes/api.php`, `routes/web.php`, `config/*.php`, migration
+
+**Langkah Penyelesaian Merge Conflict:**
+```bash
+# 1. Git akan menandai file konflik
+git status
+# Contoh: both modified: routes/api.php
+
+# 2. Buka file, cari marker:
+# <<<<<<< HEAD
+# kode kita
+# =======
+# kode upstream/merge-source
+# >>>>>>> branch-source
+
+# 3. Edit manual: gabungkan keduanya dengan benar
+#    - Jangan hapus route tim lain
+#    - Jangan hapus route kita
+#    - Pastikan urutan logis
+
+# 4. Tandai selesai
+git add routes/api.php
+
+# 5. Lanjutkan merge
+git commit -m "chore: resolve merge conflict in routes/api.php"
+```
+
+> **Jika ingin membatalkan merge yang belum selesai:**
+> ```bash
+> git merge --abort
+> ```
+
+> **JANGAN gunakan `git rebase --continue`** sebagai penyelesaian konflik merge — itu untuk rebase, bukan merge.
+
+**Aturan Khusus File Shared:**
+
+| File | Aturan |
+|------|--------|
+| `routes/api.php`, `routes/web.php` | Tambah route di section yang relevan, jangan hapus route orang lain. Komunikasikan via Discord/PR comment sebelum edit besar. |
+| `database/migrations/*.php` | **JANGAN EDIT** migration yang sudah di-commit. Buat migration baru (`php artisan make:migration`). |
+| `config/*.php` | Diskusikan dulu di Discord/PR sebelum ubah. |
+| `composer.json`, `package.json` | Hanya Gani (backend) yang boleh ubah dependency PHP; Arkan (frontend) untuk JS. Commit terpisah. |
+
+**Tekankan:**
+- Jangan menghapus perubahan anggota lain.
+- Jangan menyelesaikan konflik dengan memilih seluruh versi `ours` atau `theirs` tanpa memeriksa isi.
+- Migration yang sudah dibagikan/di-merge **jangan diedit** untuk mengubah riwayat schema; buat migration baru.
+- Periksa `git status` sebelum melanjutkan.
+
+### 11.13 Perlindungan File Sensitif
+
+**File yang TIDAK BOLEH di-commit (berdasarkan `.gitignore` aktual):**
+
+```gitignore
+# Environment
+.env
+.env.backup
+.env.production
+.env.local
+
+# Database lokal
+database/database.sqlite
+database/*.sqlite
+*.sqlite
+*.sqlite3
+
+# Laravel
+/bootstrap/cache/*.php
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/*.key
+
+# Frontend
+/public/build/
+/public/hot
+/node_modules/
+
+# IDE/OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+/coverage/
+.phpunit.result.cache
+.phpunit.cache
+
+# Composer
+auth.json
+
+# Misc
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local Python environments
+.venv/
+venv/
+docx-venv/
+__pycache__/
+*.py[cod]
+```
+
+**Best Practice:**
+- Copy `.env.example` → `.env` lokal, isi sendiri (APP_KEY, DB, dll)
+- Jangan pernah commit `APP_KEY` production
+- Database lokal (SQLite/MySQL) masing-masing developer, jangan di-share via Git
+
+> **Catatan:** `.gitignore` **tidak otomatis menghapus file yang sudah terlanjur tracked**. Jika file sensitif sudah pernah di-commit, butuh langkah terpisah (git filter-repo / BFG) — jangan jalankan perintah destruktif tanpa koordinasi tim.
+
+### 11.14 Aturan Koordinasi File Bersama
+
+Jika Gani dan Arkan **keduanya perlu mengubah file yang sama**, koordinasikan:
+
+| File | Koordinasi |
+|------|------------|
+| `routes/api.php` | Gani tambah route backend, Arkan jangan hapus. Komunikasi via Discord sebelum PR. |
+| `routes/web.php` | Arkan tambah view route, Gani jangan hapus. |
+| `resources/views/layouts/app.blade.php` | Arkan utama (UI), Gani hanya tambah `@yield`/`@stack` jika perlu. |
+| `config/*.php` | Diskusikan dulu. Hanya satu orang edit per PR. |
+| `database/migrations/` | **Jangan edit migration existing**. Buat migration baru. |
+| `composer.json` / `package.json` | Commit terpisah, review dependency sebelum merge. |
+
+**Workflow Rekomendasi:**
+1. Satu orang claim file di Discord: "Saya edit routes/api.php untuk dataset routes"
+2. Buat PR kecil khusus file shared tersebut
+3. Merge dulu PR shared file → lalu sinkronisasi feature branch masing-masing (lihat 11.11)
+4. Lanjut fitur masing-masing
+
+> **Catatan:** Pembagian tanggung jawab bukan larangan mutlak bagi anggota lain untuk mengubah file. Perubahan lintas area harus dikomunikasikan, ditinjau, dan diuji. **Tidak wajib** PR shared file selalu terpisah jika perubahan secara logis merupakan bagian dari satu feature PR — gunakan pertimbangan cakupan perubahan.
+
+### 11.15 Perintah Khusus per OS
+
+#### Ubuntu / Linux / WSL (Gani - Bash/Zsh)
+
+```bash
+# Setup awal (ganti dengan identitas GitHub aktual)
+git config --global user.name "Rahmatan Gani"
+git config --global user.email "gani@github-verified-email.com"
+git config --global core.autocrlf input
+git config --global init.defaultBranch main
+
+# Alias berguna (tambah ke ~/.bashrc atau ~/.zshrc)
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit -m'
+alias gp='git push'
+alias gpl='git pull'
+alias gco='git checkout'
+alias gcb='git checkout -b'
+alias gl='git log --oneline -10'
+alias gf='git fetch'
+alias gr='git rebase'
+alias gst='git stash'
+alias gsp='git stash pop'
+
+# SSH key (jika belum punya)
+ssh-keygen -t ed25519 -C "gani@github-verified-email.com"
+cat ~/.ssh/id_ed25519.pub  # Copy ke GitHub Settings > SSH Keys
+
+# GPG signing (opsional tapi direkomendasikan)
+gpg --full-generate-key
+git config --global commit.gpgsign true
+git config --global user.signingkey <KEY-ID>
+```
+
+> Gunakan email GitHub yang sudah **diverifikasi** (bukan example.com).
+
+#### Windows (Arkan - PowerShell)
+
+```powershell
+# Setup awal (ganti dengan identitas GitHub aktual)
+git config --global user.name "Arkan Muhammad Hujjatul Islam"
+git config --global user.email "arkan@github-verified-email.com"
+git config --global core.autocrlf true
+git config --global init.defaultBranch main
+
+# Alias berguna (tambah ke Profile PowerShell: notepad $PROFILE)
+function gs { git status }
+function ga { git add @args }
+function gc { git commit -m @args }
+function gp { git push @args }
+function gpl { git pull @args }
+function gco { git checkout @args }
+function gcb { git checkout -b @args }
+function gl { git log --oneline -10 }
+function gf { git fetch @args }
+function gr { git rebase @args }
+function gst { git stash @args }
+function gsp { git stash pop @args }
+
+# SSH key (jika belum punya)
+ssh-keygen -t ed25519 -C "arkan@github-verified-email.com"
+cat ~/.ssh/id_ed25519.pub  # Copy ke GitHub Settings > SSH Keys
+
+# Git Credential Manager (sudah built-in Windows)
+# Akan otomatis simpan credential HTTPS
+
+# Line ending check
+git config --global core.autocrlf true
+# File di repo: LF (input), di Windows checkout: CRLF
+```
+
+> Gunakan email GitHub yang sudah **diverifikasi** (bukan example.com).
+
+#### Cross-OS Compatibility Checklist
+
+| Item | Ubuntu (Gani) | Windows (Arkan) |
+|------|---------------|-----------------|
+| Line ending | `core.autocrlf input` | `core.autocrlf true` |
+| Path separator | `/` (forward slash) | Gunakan `/` di kode, Git handle |
+| Shell | Bash/Zsh | PowerShell 7+ (recommended) |
+| Editor | VS Code / Neovim | VS Code |
+| Terminal | GNOME Terminal / Kitty | Windows Terminal |
+| Git credential | SSH key / libsecret | Git Credential Manager / SSH |
 
 ---
 
@@ -1175,6 +1776,7 @@ main (protected)
 - [ ] Dokumentasi diperbarui (README/DEVELOPMENT.md jika ada perubahan arsitektur).
 
 ### 12.3 Quick Commands Reference
+
 ```bash
 # Backend
 php artisan make:model Modules/Dataset/Models/Dataset
